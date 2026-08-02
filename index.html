@@ -1,0 +1,452 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>📖 Recetas de Sofi</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="css/style.css">
+
+</head>
+
+<body>
+
+    <!-- Fondo decorativo -->
+    <div class="background"></div>
+
+    <!-- =========================
+            APP
+    ========================== -->
+
+    <main class="app">
+
+        <!-- Encabezado -->
+
+        <header class="header">
+
+            <div>
+
+                <h1>Recetas de Sofi 💜</h1>
+
+                <p>¿Qué receta vamos a preparar hoy?</p>
+
+            </div>
+
+        </header>
+
+        <!-- Buscador -->
+
+        <section class="search-box">
+
+            <i class="fa-solid fa-magnifying-glass"></i>
+
+            <input
+                id="searchInput"
+                type="text"
+                placeholder="Buscar receta...">
+
+        </section>
+
+        <!-- Acciones rápidas -->
+
+        <section class="quick-buttons">
+
+            <button id="favoriteButton">
+
+                ❤️ Favoritas
+
+            </button>
+
+            <button id="newRecipeButton">
+
+                ➕ Nueva receta
+
+            </button>
+
+        </section>
+
+        <!-- Estadísticas -->
+
+        <section class="stats">
+
+            <div class="stat-card">
+
+                <h3 id="totalRecipes">0</h3>
+
+                <span>Recetas</span>
+
+            </div>
+
+            <div class="stat-card">
+
+                <h3 id="favoriteRecipes">0</h3>
+
+                <span>Favoritas</span>
+
+            </div>
+
+            <div class="stat-card">
+
+                <h3 id="shoppingItems">0</h3>
+
+                <span>Ingredientes</span>
+
+            </div>
+
+        </section>
+
+        <!-- Lista de recetas -->
+
+        <section id="recipesContainer">
+
+            <div class="empty-state">
+
+                <i class="fa-solid fa-cake-candles"></i>
+
+                <h2>¡Bienvenida!</h2>
+
+                <p>
+
+                    Aún no tienes recetas guardadas.
+
+                </p>
+
+                <button id="emptyButton">
+
+                    🍰 Crear mi primera receta
+
+                </button>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <!-- =========================
+        MENÚ INFERIOR
+    ========================== -->
+
+    <nav class="bottom-menu">
+
+        <button class="active">
+
+            <i class="fa-solid fa-house"></i>
+
+        </button>
+
+        <button>
+
+            <i class="fa-solid fa-heart"></i>
+
+        </button>
+
+        <button id="addRecipe">
+
+            <i class="fa-solid fa-plus"></i>
+
+        </button>
+
+        <button id="shoppingButton" aria-label="Abrir lista de compras">
+
+            <i class="fa-solid fa-cart-shopping"></i>
+
+        </button>
+
+        <button>
+
+            <i class="fa-solid fa-gear"></i>
+
+        </button>
+
+    </nav>
+
+    <!-- =========================
+            MODAL
+    ========================== -->
+
+    <div class="modal" id="recipeModal">
+
+        <div class="modal-content">
+
+            <div class="modal-header">
+
+                <h2>Nueva receta 🍰</h2>
+
+                <button id="closeModal">
+
+                    <i class="fa-solid fa-xmark"></i>
+
+                </button>
+
+            </div>
+
+            <!-- Nombre -->
+
+            <div class="form-group">
+
+                <label>Nombre de la receta</label>
+
+                <input
+                    id="recipeName"
+                    type="text"
+                    placeholder="Ej. Cheesecake Oreo">
+
+            </div>
+
+            <!-- Categoría -->
+
+            <div class="form-group">
+
+                <label>Categoría</label>
+
+                <div class="category-grid">
+
+                    <button class="category-btn active">🍰 Postres</button>
+                    <button class="category-btn">🍝 Comidas</button>
+                    <button class="category-btn">🥤 Bebidas</button>
+                    <button class="category-btn">🍞 Panadería</button>
+                    <button class="category-btn">🍪 Galletas</button>
+                    <button class="category-btn">🍬 Dulces</button>
+
+                </div>
+
+            </div>
+
+            <!-- Dificultad -->
+
+            <div class="form-group">
+
+                <label>Dificultad</label>
+
+                <div class="difficulty-grid">
+
+                    <button class="difficulty-btn active">
+
+                        ⭐ Fácil
+
+                    </button>
+
+                    <button class="difficulty-btn">
+
+                        ⭐⭐ Intermedio
+
+                    </button>
+
+                    <button class="difficulty-btn">
+
+                        ⭐⭐⭐ Difícil
+
+                    </button>
+
+                </div>
+
+            </div>
+
+            <!-- Tiempo -->
+
+            <div class="grid-two">
+
+                <div class="form-group">
+
+                    <label>Tiempo</label>
+
+                    <input
+                        type="number"
+                        placeholder="45">
+
+                </div>
+
+                <div class="form-group">
+
+                    <label>Porciones</label>
+
+                    <input
+                        type="number"
+                        placeholder="8">
+
+                </div>
+
+            </div>
+
+            <!-- Ingredientes -->
+
+            <div class="form-group">
+
+                <label>Ingredientes</label>
+
+                <button class="add-ingredient">
+
+                    ➕ Agregar ingrediente
+
+                </button>
+
+                <div id="ingredientsList"></div>
+
+            </div>
+
+            <!-- Preparación -->
+
+            <div class="form-group">
+
+                <label>Preparación</label>
+
+                <textarea
+                    rows="5"
+                    placeholder="Describe el paso a paso..."></textarea>
+
+            </div>
+
+            <!-- Notas -->
+
+            <div class="form-group">
+
+                <label>Notas</label>
+
+                <textarea
+                    rows="3"
+                    placeholder="Algún consejo o comentario..."></textarea>
+
+            </div>
+
+            <!-- Favorita -->
+
+            <div class="favorite-box">
+
+                🤍 Marcar como favorita
+
+            </div>
+
+            <!-- Botones -->
+
+            <div class="modal-buttons">
+
+                <button class="cancel">
+
+                    Cancelar
+
+                </button>
+
+                <button class="save">
+
+                    💜 Guardar receta
+
+                </button>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- =========================
+     MODAL LISTA DE COMPRAS
+========================== -->
+
+<div class="modal" id="shoppingModal">
+
+    <div class="modal-content shopping-modal-content">
+
+        <div class="modal-header">
+
+            <div>
+                <h2>Lista de compras 🛒</h2>
+                <p class="shopping-subtitle">
+                    Marca lo que ya hayas comprado.
+                </p>
+            </div>
+
+            <button id="closeShoppingModal" aria-label="Cerrar">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+
+        </div>
+
+        <div class="shopping-actions">
+
+            <button id="addManualShoppingItem">
+                <i class="fa-solid fa-plus"></i>
+                Agregar producto
+            </button>
+
+            <button id="clearPurchasedItems">
+                <i class="fa-solid fa-check-double"></i>
+                Quitar comprados
+            </button>
+
+        </div>
+
+        <form id="manualShoppingForm" class="manual-shopping-form" hidden>
+
+            <input
+                id="manualShoppingName"
+                type="text"
+                placeholder="Ej. Queso crema"
+                autocomplete="off"
+            >
+
+            <input
+                id="manualShoppingQuantity"
+                type="text"
+                placeholder="Cantidad"
+                autocomplete="off"
+            >
+
+            <button type="submit">
+                Agregar
+            </button>
+
+        </form>
+
+        <div id="shoppingListContainer">
+
+            <div class="shopping-empty-state">
+                <span>🛍️</span>
+                <h3>Tu lista está vacía</h3>
+                <p>
+                    Agrega productos manualmente o desde alguna receta.
+                </p>
+            </div>
+
+        </div>
+
+        <div class="shopping-footer">
+
+            <span id="shoppingProgress">
+                0 de 0 productos comprados
+            </span>
+
+            <button id="clearShoppingList">
+                Vaciar lista
+            </button>
+
+        </div>
+
+    </div>
+
+</div>
+
+    <!-- JavaScript -->
+
+    <script src="js/storage.js"></script>
+    <script src="js/ui.js"></script>
+    <script src="js/app.js"></script>
+
+</body>
+
+</html> 

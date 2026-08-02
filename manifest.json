@@ -1,0 +1,12 @@
+{
+  "name": "Recetas de Sofi",
+  "short_name": "Recetas Sofi",
+  "description": "Mi recetario personal para guardar recetas, ingredientes, costos y listas de compras.",
+  "lang": "es-MX",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#faf9ff",
+  "theme_color": "#cdb4db",
+  "orientation": "portrait-primary",
+  "icons": []
+}

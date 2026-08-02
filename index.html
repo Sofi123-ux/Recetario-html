@@ -8,6 +8,21 @@
 
     <title>📖 Recetas de Sofi</title>
 
+    <meta
+    name="theme-color"
+    content="#cdb4db"
+>
+
+<meta
+    name="description"
+    content="Mi recetario personal para guardar recetas, ingredientes y listas de compras."
+>
+
+<link
+    rel="manifest"
+    href="manifest.json"
+>
+
     <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -168,10 +183,8 @@
 
         </button>
 
-        <button>
-
+        <button id="settingsButton" aria-label="Abrir ajustes">
             <i class="fa-solid fa-gear"></i>
-
         </button>
 
     </nav>
@@ -436,6 +449,73 @@
             </button>
 
         </div>
+
+    </div>
+
+</div>
+
+<!-- =========================
+     MODAL DE AJUSTES
+========================== -->
+
+<div class="modal" id="settingsModal">
+
+    <div class="modal-content settings-modal-content">
+
+        <div class="modal-header">
+
+            <div>
+                <h2>Ajustes ⚙️</h2>
+
+                <p class="settings-subtitle">
+                    Administra y protege tus recetas.
+                </p>
+            </div>
+
+            <button id="closeSettingsModal" aria-label="Cerrar ajustes">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+
+        </div>
+
+        <section class="settings-section">
+
+            <div class="settings-section-header">
+
+                <span class="settings-icon">💾</span>
+
+                <div>
+                    <h3>Respaldo de recetas</h3>
+
+                    <p>
+                        Guarda una copia para pasar tus recetas a otro dispositivo.
+                    </p>
+                </div>
+
+            </div>
+
+            <div class="backup-buttons">
+
+                <button id="exportBackupButton">
+                    <i class="fa-solid fa-download"></i>
+                    Exportar respaldo
+                </button>
+
+                <button id="importBackupButton">
+                    <i class="fa-solid fa-upload"></i>
+                    Importar respaldo
+                </button>
+
+            </div>
+
+            <input
+                id="backupFileInput"
+                type="file"
+                accept=".json,application/json"
+                hidden
+            >
+
+        </section>
 
     </div>
 
